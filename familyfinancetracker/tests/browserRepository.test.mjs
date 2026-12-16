@@ -20,13 +20,13 @@ test('the actual application transport routes production-looking URLs locally wi
   assert.equal(h.store.getState().expenses.find(e => e.id === 'local-decimal').amount, 17.25)
 })
 test('expense create, history filtering, refresh and confirmed deletion use only the selected workspace', async () => {
-  const h = await unlocked(), expense = { id: 'synthetic-new', amount: 17, category: 'other', userId: 'mother', date: '2026-12-01', description: 'Synthetic test' }
+  const h = await unlocked(), expense = { id: 'synthetic-new', amount: 17, category: 'other', userId: 'mother', date: '2099-01-01', description: 'Synthetic test' }
   const create = () => h.request(url('/api/expenses'), { method: 'POST', body: JSON.stringify(expense) })
   assert.equal((await create()).status, 201)
   assert.equal((await create()).status, 200)
   assert.equal(h.store.getState().expenses.filter(e => e.id === expense.id).length, 1)
   const refreshed = await unlocked({ localStorage: h.localStorage })
-  const history = await (await refreshed.request(url('/api/expenses?month=2026-12'))).json()
+  const history = await (await refreshed.request(url('/api/expenses?month=2099-01'))).json()
   assert.equal(history.expenses.length, 1); assert.equal(history.category_totals.other, 17)
   const removed = await (await refreshed.request(url('/api/expenses/synthetic-new'), { method: 'DELETE' })).json()
   assert.equal(removed.deleted, true)
