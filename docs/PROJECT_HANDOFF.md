@@ -40,7 +40,7 @@ Supabase automatically pauses **Free-plan projects with low database activity ov
 
 - **Restore window:** a paused Free project can be resumed from the dashboard for **90 days after the pause**; after that only a backup download remains. The pause date is not exposed by the API. The earliest possible pause (~29 Oct) gives an earliest deadline around **27 Jan 2027** — check the dashboard banner for the real date.
 - **Data:** resuming restores data and configuration as they were.
-- **Security consequence:** the last catalog record (Oct 2026) says the 13 application tables had **RLS disabled and broad `anon`/`authenticated` grants**, and the Data API toggle is **unverified**. If the Data API is enabled, resuming would re-expose those tables to anyone holding the public anon key. `security/lockdown_data_api.sql` (unapplied proposal) would close this but must be validated against the backend role first.
+- **Security consequence:** database permissions (RLS, grants, Data API exposure and the backend role) were never verified after the October review, and `security/lockdown_data_api.sql` is still an unapplied proposal. Resuming without checking them first could expose data. Details are in the owner's private status record.
 - **It will pause again** after ~7 idle days unless upgraded to Pro or kept active.
 
 **Recommendation (needs owner approval):** resume only inside a short maintenance window that (1) checks the Data API toggle and turns it off if unused, (2) runs `SELECT current_user` through the deployed backend connection, (3) applies or revises the lockdown, (4) takes a backup. If the personal database is not needed, download a backup before the 90-day deadline and leave it paused.
@@ -92,9 +92,9 @@ Environment variable **names** (values live in Vercel/Netlify, never in git): `S
 ## 7. Known limitations and risks
 
 - PIN lock is a browser convenience, not security; personal data is device-local.
-- Database permissions (RLS/grants/backend role) unverified — see §2.
+- Database permissions unverified — see §2.
 - No CI; deployments are manual (Netlify) or implicit on push to `main` (Vercel).
 
 ## 8. Links
 
-[PR #1](https://github.com/Nithish-kumar-git/family-finance-tracker/pull/1) · [PR #2](https://github.com/Nithish-kumar-git/family-finance-tracker/pull/2) · [live demo](https://scintillating-donut-a597ff.netlify.app/) · [MASTER_PROJECT_STATUS](https://github.com/Nithish-kumar-git/Nithish-kumar-git/blob/main/docs/MASTER_PROJECT_STATUS.md)
+[PR #1](https://github.com/Nithish-kumar-git/family-finance-tracker/pull/1) · [PR #2](https://github.com/Nithish-kumar-git/family-finance-tracker/pull/2) · [live demo](https://scintillating-donut-a597ff.netlify.app/) · ecosystem overview: the owner's private `MASTER_PROJECT_STATUS.md`
