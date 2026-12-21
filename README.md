@@ -16,6 +16,8 @@ Personal finance tracking and analytics: explore expenses, budgets, assets, goal
 
 **Live branding:** Finora is published on the existing Netlify site and verified in the browser, including its F monogram and favicon. Automatic publishing remains paused.
 
+> **Status, 21 Dec 2026:** demo live on Netlify (build of 21 Oct, publishing paused); API live on Vercel at `3f39245`; Supabase database **paused** (free-plan inactivity). Security fixes and dependency pins wait on branch `audit-fixes/2026-12-16`. Full state, risks and next steps: **[docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md)**.
+
 The public site opens directly into a synthetic household. No account, PIN or email is required. Edit records freely: demo changes stay in your browser and never reach the private household database.
 
 ## Explore the demo
