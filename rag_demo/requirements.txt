@@ -1,8 +1,8 @@
 # Separate demo environment; does not modify backend/requirements.txt.
 # Pin the compatible pair fixing GHSA-2c2j-9gv5-cj73.
-fastapi==0.116.1
-starlette==0.47.2
+fastapi==0.133.0
+starlette==1.3.1
 uvicorn==0.34.3
 httpx==0.28.1
 psycopg[binary]==3.2.9
-pypdf==6.20.1
+pypdf==6.21.4
