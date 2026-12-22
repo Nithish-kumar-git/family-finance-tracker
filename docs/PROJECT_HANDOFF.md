@@ -71,6 +71,7 @@ Supabase automatically pauses **Free-plan projects with low database activity ov
 | 2 | Supabase: resume using the private checklist, or download a backup, before the 90-day deadline. | Owner |
 | 3 | Decide whether to drop `rag_demo/` in favour of the standalone repo. | Owner |
 | 4 | Two Netlify sites with no repo link (`comforting-moonbeam-15e3ce`, `cute-youtiao-a57110`, June 2026): identify or delete. | Owner |
+| 5 | A second Netlify site, `aquamarine-pixie-5ac3cb`, also builds this repository on every pull request. If it is not needed, unlink or delete it. | Owner |
 
 ## 6. Development
 
