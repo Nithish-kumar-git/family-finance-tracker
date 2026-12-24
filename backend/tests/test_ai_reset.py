@@ -111,6 +111,37 @@ class AIAndResetTests(unittest.TestCase):
                     self.assertEqual(response.status_code, 503)
                     self.assertEqual(response.json()['error']['code'], 'AI_INVALID_RESPONSE')
 
+    def _provider_error(self, status):
+        error = RuntimeError('Synthetic provider failure')
+        error.code = status
+        return error
+
+    def test_busy_or_retired_chat_model_falls_back_once(self):
+        generate = self.client_stub.models.generate_content
+        for status in (404, 429, 503):
+            with self.subTest(status=status):
+                generate.reset_mock()
+                generate.side_effect = [self._provider_error(status), SimpleNamespace(text='Backup answer')]
+                response = self.client.post('/api/ai/chat', json=self.payloads['/api/ai/chat'])
+                self.assertEqual(response.json(), {'answer': 'Backup answer'})
+                self.assertEqual([call.kwargs['model'] for call in generate.call_args_list],
+                                 [self.service._CHAT_MODEL, self.service._CHAT_FALLBACK_MODEL])
+
+    def test_fallback_is_skipped_for_other_failures_slow_failures_and_other_features(self):
+        generate = self.client_stub.models.generate_content
+        chat = '/api/ai/chat'
+        generate.side_effect = self._provider_error(403)
+        self.client.post(chat, json=self.payloads[chat])
+        self.assertEqual(generate.call_count, 1)
+        generate.reset_mock()
+        generate.side_effect = self._provider_error(503)
+        with patch.object(self.service, '_FALLBACK_WINDOW_SECONDS', -1):
+            self.client.post(chat, json=self.payloads[chat])
+        self.assertEqual(generate.call_count, 1)
+        generate.reset_mock()
+        self.client.post('/api/ai/parse-transaction', json=self.payloads['/api/ai/parse-transaction'])
+        self.assertEqual(generate.call_count, 1)
+
     def test_unexpected_exception_is_sanitized(self):
         self.client_stub.models.generate_content.side_effect = RuntimeError('Synthetic sensitive key')
         response = self.client.post('/api/ai/chat', json=self.payloads['/api/ai/chat'])

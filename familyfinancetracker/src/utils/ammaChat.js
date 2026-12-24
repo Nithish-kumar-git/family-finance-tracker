@@ -11,30 +11,30 @@ export function getChatErrorMessage(error) {
   switch (error?.code) {
     case 'AI_NOT_CONFIGURED':
     case 'AI_CONFIGURATION':
-      return 'Amma AI needs configuration by the app administrator. Please contact them before trying again.'
+      return 'Finora’s assistant needs configuration by the app administrator. Please contact them before trying again.'
     case 'AI_RATE_LIMITED':
-      return 'Amma AI is busy. Wait a minute, then try again.'
+      return 'Finora’s assistant is busy. Wait a minute, then try again.'
     case 'AI_UNAVAILABLE':
-      return 'Amma AI is temporarily unavailable. Please try again shortly.'
+      return 'Finora’s assistant is temporarily unavailable. Please try again shortly.'
     case 'AI_TIMEOUT':
-      return 'Amma AI took too long to respond. Please try again.'
+      return 'Finora’s assistant took too long to respond. Please try again.'
     case 'AI_INVALID_RESPONSE':
-      return 'Amma AI returned an unreadable or incomplete response. Please try again.'
+      return 'Finora’s assistant returned an unreadable or incomplete response. Please try again.'
     case 'NETWORK':
-      return 'Amma AI could not reach the service. Check your connection and try again.'
+      return 'Finora’s assistant could not reach the service. Check your connection and try again.'
     case 'AUTH_REQUIRED':
       return 'Personal AI requires a server-authorized household session. This device PIN does not authorize cloud access. The public demo is available separately.'
     case 'HTTP':
       if (error.status === 401 || error.status === 403) {
-        return `Amma AI access was rejected (HTTP ${error.status}). Retry after checking your access.`
+        return `Access to Finora’s assistant was rejected (HTTP ${error.status}). Retry after checking your access.`
       }
-      return `Amma AI returned an error (HTTP ${error.status}). Please try again.`
+      return `Finora’s assistant returned an error (HTTP ${error.status}). Please try again.`
     case 'TIMEOUT':
-      return 'Amma AI took too long to respond. Please try again.'
+      return 'Finora’s assistant took too long to respond. Please try again.'
     case 'INVALID_RESPONSE':
-      return 'Amma AI returned an unreadable or incomplete response. Please try again.'
+      return 'Finora’s assistant returned an unreadable or incomplete response. Please try again.'
     default:
-      return 'Amma AI could not complete this request. Please try again.'
+      return 'Finora’s assistant could not complete this request. Please try again.'
   }
 }
 

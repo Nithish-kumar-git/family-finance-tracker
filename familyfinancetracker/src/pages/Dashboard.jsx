@@ -30,9 +30,9 @@ const iconMap = {
 }
 
 const SUGGESTIONS = [
-  'How much did we spend on groceries this month?',
   'What is the largest expense category?',
-  'How can this example household build its emergency fund?',
+  'Which budget is closest to its limit?',
+  'How far is the emergency fund from its target?',
 ]
 
 export default function Dashboard() {
@@ -558,7 +558,7 @@ export default function Dashboard() {
         <Plus size={24} />
       </button>
 
-      {/* ── Ask Amma AI button ────────────────────────────────────────── */}
+      {/* ── Finora assistant button ────────────────────────────────────────── */}
       <button
         ref={chatOpenerRef}
         onClick={() => setChatOpen(true)}
@@ -575,7 +575,7 @@ export default function Dashboard() {
         )}
       </button>
 
-      {/* ── Ask Amma AI drawer ────────────────────────────────────────── */}
+      {/* ── Finora assistant drawer ────────────────────────────────────────── */}
       {chatOpen && (
         <>
           <div className="fixed inset-0 bg-black/40 z-50" onClick={() => setChatOpen(false)} />
@@ -591,7 +591,7 @@ export default function Dashboard() {
             <div className="flex items-center justify-between p-4 border-b border-line flex-shrink-0">
               <div className="flex items-center gap-2">
                 <Sparkles size={18} className="text-accent" />
-                <p className="text-base font-semibold text-ink">Finance assistant</p>
+                <p className="text-base font-semibold text-ink">Finora assistant</p>
               </div>
               <button onClick={() => setChatOpen(false)} aria-label="Close assistant" className="p-2 rounded-lg hover:bg-canvas">
                 <X size={20} className="text-muted" />
@@ -605,7 +605,7 @@ export default function Dashboard() {
                 <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3">
                   {chatHistory.length === 0 && (
                     <div className="space-y-2">
-                      <p className="text-xs text-muted text-center">{workspaceMode === 'demo' ? 'Ask about the synthetic example below.' : 'Ask about your authorized household data.'}</p>
+                      <p className="text-xs text-muted text-center">{workspaceMode === 'demo' ? 'Hi, I’m Finora’s assistant. I can answer questions about this example household’s spending, budgets, savings and goals.' : 'Ask about your authorized household data.'}</p>
                       {SUGGESTIONS.map((s, i) => (
                         <button
                           key={i}

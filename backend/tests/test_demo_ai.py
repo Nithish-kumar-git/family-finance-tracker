@@ -37,6 +37,26 @@ class DemoAITests(OfflineGuards, unittest.TestCase):
         self.assertIn('267500', prompt)
         self.provider.assert_called_once()
 
+    def test_demo_context_is_consistent_and_matches_the_browser_example(self):
+        import re
+        from datetime import date
+        from routers.demo_ai import demo_context
+        context = demo_context(date(2026, 12, 24))
+        rows = context['categories']
+        self.assertEqual(sum(row['spent'] for row in rows.values()), context['total_expenses_this_month'])
+        self.assertEqual(context['monthly_income'] - context['total_expenses_this_month'], context['monthly_surplus'])
+        worth = dict(context['net_worth'])
+        self.assertEqual(worth.pop('total'), sum(worth.values()))
+        self.assertEqual(context['goals'][0]['due'], '2027-01-01')
+        source = (Path(__file__).resolve().parents[2] / 'familyfinancetracker/src/utils/workspace.js').read_text(encoding='utf-8')
+        budgets = re.search(r'budgets: \{([^}]*)\}', source).group(1)
+        self.assertEqual({name: row['monthly_budget'] for name, row in rows.items()},
+                         {name: int(value) for name, value in re.findall(r'(\w+): (\d+)', budgets)})
+
+    def test_assistant_identifies_itself_as_finora(self):
+        self.client.post('/api/demo/ai/chat', json=self.payload)
+        self.assertIn("You are Finora's assistant", self.provider.call_args.kwargs['config'].system_instruction)
+
     def test_client_cannot_supply_private_context_or_metadata(self):
         for extra in [{'context': {'private': 'NEVER SEND'}}, {'userId': 'mother'}, {'report': {}}]:
             response = self.client.post('/api/demo/ai/chat', json={**self.payload, **extra})
