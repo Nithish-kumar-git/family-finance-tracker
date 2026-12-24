@@ -32,9 +32,9 @@ class DemoAITests(OfflineGuards, unittest.TestCase):
         self.assertEqual(response.headers['access-control-allow-origin'], self.headers['Origin'])
         prompt = self.provider.call_args.kwargs['config'].system_instruction
         self.assertIn('fictional demonstration', prompt)
-        self.assertIn('70000', prompt)
-        self.assertIn('23580', prompt)
-        self.assertIn('267500', prompt)
+        self.assertIn('70,000', prompt)
+        self.assertIn('23,580', prompt)
+        self.assertIn('2,67,500', prompt)
         self.provider.assert_called_once()
 
     def test_demo_context_is_consistent_and_matches_the_browser_example(self):
@@ -52,6 +52,16 @@ class DemoAITests(OfflineGuards, unittest.TestCase):
         budgets = re.search(r'budgets: \{([^}]*)\}', source).group(1)
         self.assertEqual({name: row['monthly_budget'] for name, row in rows.items()},
                          {name: int(value) for name, value in re.findall(r'(\w+): (\d+)', budgets)})
+
+    def test_amounts_use_indian_digit_grouping(self):
+        from routers.demo_ai import demo_context, rupees, with_rupees
+        self.assertEqual([rupees(n) for n in (0, 650, 7000, 23580, 100000, 12345678)],
+                         ['₹0', '₹650', '₹7,000', '₹23,580', '₹1,00,000', '₹1,23,45,678'])
+        shown = with_rupees(demo_context())
+        self.assertEqual(shown['emergency_fund']['target'], '₹1,00,000')
+        self.assertEqual(shown['goals'][0]['amount'], '₹1,00,000')
+        self.assertEqual(shown['categories']['household']['percent_of_budget_used'], 88)
+        self.assertEqual(shown['gold'], {'grams': 5, 'value_per_gram': '₹7,000'})
 
     def test_assistant_identifies_itself_as_finora(self):
         self.client.post('/api/demo/ai/chat', json=self.payload)

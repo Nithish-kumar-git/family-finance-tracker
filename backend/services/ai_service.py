@@ -39,19 +39,25 @@ def _generate(fallback_model=None, **kwargs):
     if not key or key.lower() in {'your_gemini_api_key_here', 'your_api_key', 'changeme'}:
         raise AIServiceError('AI_NOT_CONFIGURED', 'AI is not configured. Ask the app administrator to configure it.', False)
     try:
-        # One bounded attempt, plus at most one on a second model when the first
-        # is quickly refused as busy or retired. Other retries are explicit user
-        # actions. No household prompts, credentials or raw provider exceptions
-        # are logged or returned.
+        # One bounded attempt. With a fallback model, a quick refusal (busy or
+        # retired) is tried once there and, after a short pause, once more on the
+        # first model. Other retries are explicit user actions. No household
+        # prompts, credentials or raw provider exceptions are logged or returned.
         client = _get_client(key)
         started = time.monotonic()
-        try:
-            response = client.models.generate_content(**kwargs)
-        except Exception as error:
-            if (not fallback_model or getattr(error, 'code', None) not in _FALLBACK_CODES
-                    or time.monotonic() - started > _FALLBACK_WINDOW_SECONDS):
-                raise
-            response = client.models.generate_content(**{**kwargs, 'model': fallback_model})
+        models = [kwargs.pop('model')]
+        if fallback_model:
+            models += [fallback_model, models[0]]
+        for attempt, model in enumerate(models):
+            if attempt == 2:
+                time.sleep(_FALLBACK_PAUSE_SECONDS)
+            try:
+                response = client.models.generate_content(model=model, **kwargs)
+                break
+            except Exception as error:
+                if (attempt == len(models) - 1 or getattr(error, 'code', None) not in _FALLBACK_CODES
+                        or time.monotonic() - started > _FALLBACK_WINDOW_SECONDS):
+                    raise
         text = response.text
         if not isinstance(text, str) or not text.strip():
             raise _invalid_response()
@@ -75,6 +81,7 @@ _CHAT_FALLBACK_MODEL = "gemini-3.5-flash-lite"
 _FALLBACK_CODES = {404, 429, 500, 503}
 # The browser gives up after 30 seconds and each attempt may take 20.
 _FALLBACK_WINDOW_SECONDS = 8
+_FALLBACK_PAUSE_SECONDS = 1
 
 
 def parse_transaction(raw_text: str) -> dict:
@@ -159,7 +166,7 @@ def chat(question: str, context: dict, history: list) -> str:
         "what you can answer. If asked which AI or model you use, say you run on Google's Gemini. "
         "Never claim to be a person.\n"
         "Answer in 2 to 3 short sentences of plain text, without markdown. Use the rupee symbol and "
-        "Indian digit grouping, such as ₹2,67,500. Be specific and practical.\n"
+        "copy amounts exactly as the context writes them. Be specific and practical.\n"
         "Use only the figures and descriptions in the financial context. Never guess what a category "
         "or record contains. If something is not in the context, say Finora has no record of it.\n"
         "Only call spending over or under budget by comparing it with that category's budget.\n"

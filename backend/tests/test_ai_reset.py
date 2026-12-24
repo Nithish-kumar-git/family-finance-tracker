@@ -127,6 +127,19 @@ class AIAndResetTests(unittest.TestCase):
                 self.assertEqual([call.kwargs['model'] for call in generate.call_args_list],
                                  [self.service._CHAT_MODEL, self.service._CHAT_FALLBACK_MODEL])
 
+    def test_chat_tries_the_first_model_once_more_when_both_are_busy(self):
+        generate = self.client_stub.models.generate_content
+        busy = self._provider_error(503)
+        chat = '/api/ai/chat'
+        with patch.object(self.service, '_FALLBACK_PAUSE_SECONDS', 0):
+            generate.side_effect = [busy, busy, SimpleNamespace(text='Third time lucky')]
+            self.assertEqual(self.client.post(chat, json=self.payloads[chat]).status_code, 200)
+            self.assertEqual(generate.call_args.kwargs['model'], self.service._CHAT_MODEL)
+            generate.reset_mock()
+            generate.side_effect = busy
+            self.assertEqual(self.client.post(chat, json=self.payloads[chat]).status_code, 503)
+            self.assertEqual(generate.call_count, 3)
+
     def test_fallback_is_skipped_for_other_failures_slow_failures_and_other_features(self):
         generate = self.client_stub.models.generate_content
         chat = '/api/ai/chat'

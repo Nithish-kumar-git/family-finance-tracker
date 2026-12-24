@@ -26,6 +26,28 @@ _BUDGETS = {"groceries": 8000, "utilities": 3500, "transport": 4000, "medical": 
             "chit_contribution": 2000, "other": 2500}
 
 
+def rupees(value):
+    """Format with Indian digit grouping: 267500 becomes ₹2,67,500."""
+    digits = str(value)
+    head, tail = digits[:-3], digits[-3:]
+    groups = []
+    while head:
+        groups.insert(0, head[-2:])
+        head = head[:-2]
+    return "₹" + ",".join([*groups, tail])
+
+
+def with_rupees(value, key=""):
+    """Write every amount out for the model, which can misplace the commas."""
+    if isinstance(value, dict):
+        return {name: with_rupees(item, name) for name, item in value.items()}
+    if isinstance(value, list):
+        return [with_rupees(item) for item in value]
+    if type(value) is int and key not in {"percent_of_budget_used", "grams"}:
+        return rupees(value)
+    return value
+
+
 def demo_context(today=None):
     """Build the fixed example; only the dates move, as they do in the browser."""
     today = today or date.today()
@@ -65,7 +87,7 @@ def demo_context(today=None):
 @router.post("/demo/ai/chat", response_model=ChatResponse)
 def demo_chat(body: DemoChatRequest):
     try:
-        answer = ai_service.chat(body.question, demo_context(), body.history)
+        answer = ai_service.chat(body.question, with_rupees(demo_context()), body.history)
         return JSONResponse({"answer": answer}, headers={"Cache-Control": "no-store"})
     except Exception as error:
         return _failure(error)
