@@ -124,7 +124,7 @@ class AIInputTests(unittest.TestCase):
         for limit in [32 * 1024 - 1, 32 * 1024]:
             context = self.sized_object(limit)
             sent = self.accept_chat({**self.payload, 'context': context})
-            self.assertTrue(sent['config'].system_instruction.endswith(json.dumps(context)))
+            self.assertTrue(sent['config'].system_instruction.endswith(json.dumps(context, ensure_ascii=False)))
         self.reject({**self.payload, 'context': self.sized_object(32 * 1024 + 1)})
 
     def test_context_counts_nested_values_keys_unicode_and_escaping(self):
@@ -134,7 +134,7 @@ class AIInputTests(unittest.TestCase):
             self.reject({**self.payload, 'context': context})
         context = {'nested': [{'note': '  ₹ தமிழ் "synthetic"  ', 'amount': 123.45}]}
         sent = self.accept_chat({**self.payload, 'context': context})
-        self.assertTrue(sent['config'].system_instruction.endswith(json.dumps(context)))
+        self.assertTrue(sent['config'].system_instruction.endswith(json.dumps(context, ensure_ascii=False)))
 
     def test_other_ai_routes_bound_provider_inputs_without_changing_responses(self):
         self.provider.return_value = json.dumps({'amount': 12, 'category': 'other',

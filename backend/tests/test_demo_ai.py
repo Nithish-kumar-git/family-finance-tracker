@@ -34,7 +34,7 @@ class DemoAITests(OfflineGuards, unittest.TestCase):
         self.assertIn('fictional demonstration', prompt)
         self.assertIn('70,000', prompt)
         self.assertIn('23,580', prompt)
-        self.assertIn('2,67,500', prompt)
+        self.assertIn('₹2,67,500', prompt)  # The model copies escapes such as \\u20b9 literally.
         self.provider.assert_called_once()
 
     def test_demo_context_is_consistent_and_matches_the_browser_example(self):
