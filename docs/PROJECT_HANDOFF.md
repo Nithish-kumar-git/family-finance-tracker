@@ -22,7 +22,7 @@ Personal-finance PWA with a public synthetic-household demo and a separate devic
 
 | Surface | Live revision | Notes |
 |---|---|---|
-| Netlify frontend (production) | Source at [`172d703`](https://github.com/Nithish-kumar-git/family-finance-tracker/commit/172d703), deploy `6b2ce44c8d938b17c32b36dd`, published **24 Dec 2026** [V] | Uploaded build, so Netlify shows no commit. The live JavaScript bundle is identical to a local build of that commit. Auto-publishing is **locked**: publish each release by hand. |
+| Netlify frontend (production) | Source at [`40f048b`](https://github.com/Nithish-kumar-git/family-finance-tracker/commit/40f048b), deploy `6b2cf01078e95daf724e2359`, published **24 Dec 2026** [V] | Uploaded build, so Netlify shows no commit. The live JavaScript bundle is identical to a local build of that commit. Auto-publishing is **locked**: publish each release by hand. |
 | Vercel backend (production) | `25598c6` when checked [V] | Builds automatically on every push to `main`, including documentation-only commits. |
 | Supabase | **`ACTIVE_HEALTHY`**, resumed 24 Dec 2026 [V] | `/health` reports the database as connected. |
 
@@ -47,7 +47,7 @@ Supabase pauses **Free-plan projects with low database activity over 7 days**. F
 
 | Suite | Command | Result |
 |---|---|---|
-| Frontend | `cd familyfinancetracker && npm test` | 189/189 pass |
+| Frontend | `cd familyfinancetracker && npm test` | 191/191 pass |
 | Frontend build | `npm run build` | OK (PWA precache 11 entries) |
 | Backend | `python -m pytest -q backend/tests` | 101 passed (24 Dec) |
 | rag_demo | `python rag_demo/run_tests.py` | 77 OK |

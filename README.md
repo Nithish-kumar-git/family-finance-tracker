@@ -163,9 +163,9 @@ Local tests do not prove hosted PostgreSQL behavior or authenticated cross-devic
 
 Netlify uses `familyfinancetracker` as its base, `npm run build` and `dist` output. Its production branch is `main`; automatic publishing is paused, so each release is published by hand. Vercel hosts the separate FastAPI project using its existing Git integration and `backend/vercel.json`.
 
-On 24 December 2026 the Netlify site was published from the source at `172d703`. The demo pages returned HTTP 200, the assistant answered a test question, and the Vercel `/health` URL reported the database as connected. These checks do not cover personal cloud synchronization, which is still not connected.
+On 24 December 2026 the Netlify site was published from the source at `40f048b`. The demo pages returned HTTP 200, the assistant answered a test question, and the Vercel `/health` URL reported the database as connected. These checks do not cover personal cloud synchronization, which is still not connected.
 
-The same source passed **189 frontend tests and 101 backend tests, zero failures**, plus a production build (with the bundle-size warning).
+The same source passed **191 frontend tests and 101 backend tests, zero failures**, plus a production build (with the bundle-size warning).
 
 The database is on a free plan that pauses after about a week without activity. A pause does not affect the public demo. The Vercel Git integration builds automatically when `main` moves.
 
