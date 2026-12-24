@@ -14,7 +14,7 @@ Personal finance tracking and analytics: explore expenses, budgets, assets, goal
 
 **[Open the live demo →](https://scintillating-donut-a597ff.netlify.app/)**
 
-> **Status, 22 Dec 2026:** the demo is live on Netlify and the API on Vercel. The private database is paused, which does not affect the demo. Deployments, tests and next steps: **[docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md)**.
+> **Status, 24 Dec 2026:** the demo is live on Netlify, and the API on Vercel is connected to its database. The demo itself runs in your browser and does not use that database. Deployments, tests and next steps: **[docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md)**.
 
 The public site opens directly into a synthetic household. No account, PIN or email is required. Edit records freely: demo changes stay in your browser and never reach the private household database.
 
@@ -32,7 +32,7 @@ All balances, names, transactions and notes in the public demo are fictional. Th
 
 ## Finora production screenshots
 
-These four genuine captures were recorded from **Finora running in production on 21 October 2026**. They use only the fictional demo household. The Finora wordmark and F monogram are visible throughout. The current Netlify frontend commit is not independently exposed by the read-only checks used for this closeout, so no deployed frontend SHA is asserted here.
+These four genuine captures were recorded from **Finora running in production on 21 October 2026**. They use only the fictional demo household. The Finora wordmark and F monogram are visible throughout.
 
 ### Dashboard
 
@@ -161,13 +161,13 @@ Local tests do not prove hosted PostgreSQL behavior or authenticated cross-devic
 
 ## Hosting and release status
 
-Netlify uses `familyfinancetracker` as its base, `npm run build` and `dist` output. Its production branch is `main`; automatic publishing is paused. Vercel hosts the separate FastAPI project using its existing Git integration and `backend/vercel.json`. No hosting settings were changed for this documentation release.
+Netlify uses `familyfinancetracker` as its base, `npm run build` and `dist` output. Its production branch is `main`; automatic publishing is paused, so each release is published by hand. Vercel hosts the separate FastAPI project using its existing Git integration and `backend/vercel.json`.
 
-At this closeout, the Netlify frontend and Vercel `/health` URL both returned HTTP 200. Vercel identifies the production backend deployment as `READY` at repository commit `46d9d162949b7c029ae9ceba41ce8c00df2f7e2c`. The Netlify frontend SHA was not independently verifiable, so the earlier screenshot/branding evidence remains historical rather than a new commit-level deployment claim. None of these checks establishes personal cloud synchronization or production database role privileges.
+On 24 December 2026 the Netlify site was published from the source at `7d4a0b9`. The demo pages returned HTTP 200, the assistant answered a test question, and the Vercel `/health` URL reported the database as connected. These checks do not cover personal cloud synchronization, which is still not connected.
 
-The Finora branding release changed presentation assets, visible brand text and metadata; authentication, API behavior, financial logic and storage keys were unchanged. The last complete verification at functional checkpoint `f794d8a` was **95 backend tests and 189 frontend tests passing, zero failures or skips**, plus a successful production build with the bundle-size warning. Branding verification at `5d60cc3` passed **17 focused route/session/demo tests, zero failures or skips**, and the production build. This subsequent documentation/screenshot refresh changes no runtime code; those suites and the build were not rerun.
+The same source passed **189 frontend tests and 95 backend tests, zero failures**, plus a production build (with the bundle-size warning).
 
-Finora’s manual frontend publication is complete; Netlify automatic publishing remains paused. This documentation-only refresh needs no manual frontend or backend deployment. Existing Vercel Git integration may create builds automatically when `main` moves; compare runtime source and actual platform metadata. The handoff records point-in-time deployment identifiers and safe resumption instructions.
+The database is on a free plan that pauses after about a week without activity. A pause does not affect the public demo. The Vercel Git integration builds automatically when `main` moves.
 
 ## Repository and release links
 

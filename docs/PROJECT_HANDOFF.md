@@ -1,6 +1,6 @@
 # Finora (family-finance-tracker) — project handoff
 
-**Last updated: 22 December 2026.** Start here. The detailed 388-line record (architecture, routes, auth, AI flow, table list, history) is [FAMILY_FINANCE_TRACKER_HANDOFF.md](FAMILY_FINANCE_TRACKER_HANDOFF.md); it is accurate to 22 Oct 2026 and this file supersedes it where they differ.
+**Last updated: 24 December 2026.** Start here. The detailed 388-line record (architecture, routes, auth, AI flow, table list, history) is [FAMILY_FINANCE_TRACKER_HANDOFF.md](FAMILY_FINANCE_TRACKER_HANDOFF.md); it is accurate to 22 Oct 2026 and this file supersedes it where they differ.
 
 Labels: **[V]** verified on the date shown, **[H]** recorded earlier, **[?]** unknown, **[I]** inference. No secrets in this file.
 
@@ -18,29 +18,19 @@ Personal-finance PWA with a public synthetic-household demo and a separate devic
 | Hosting | Netlify `scintillating-donut-a597ff` (frontend, manual publishing), Vercel `family-finance-tracker` (backend, production branch `main`) |
 | CI | GitHub Actions `ci.yml`: frontend tests, build and audit; backend and `rag_demo` tests and audits |
 
-## 2. Deployment state (verified 21 Dec 2026)
+## 2. Deployment state (verified 24 Dec 2026)
 
 | Surface | Live revision | Notes |
 |---|---|---|
-| Netlify frontend (production) | [`5d60cc3`](https://github.com/Nithish-kumar-git/family-finance-tracker/commit/5d60cc33219576260e3ccc4742428f68e6f1b456), deploy `6ad8221b2fc74aafb1111c3d`, published **21 Oct 2026**, manual deploy, **locked** (auto-publishing paused) [V] | |
-| Vercel backend (production) | [`3f39245`](https://github.com/Nithish-kumar-git/family-finance-tracker/commit/3f3924530e40f43a27edc6b0d76788f8608e3343) (PR #2 merge), 16 Dec 2026 [V] | Builds automatically on every push to `main`. |
-| Supabase | **`INACTIVE` (paused)** [V]; was `ACTIVE_HEALTHY` on 22 Oct [H] | Backend personal endpoints cannot reach the DB. |
+| Netlify frontend (production) | Source at [`7d4a0b9`](https://github.com/Nithish-kumar-git/family-finance-tracker/commit/7d4a0b962ebd9735d1e8d81cecc3556c2c7f6bfd), deploy `6b2cdc1b3812e8b04b43443f`, published **24 Dec 2026** [V] | Uploaded build, so Netlify shows no commit. The live JavaScript bundle is identical to a local build of that commit. Auto-publishing is **locked**: publish each release by hand. |
+| Vercel backend (production) | `7d4a0b9` when checked [V] | Builds automatically on every push to `main`, including documentation-only commits. |
+| Supabase | **`ACTIVE_HEALTHY`**, resumed 24 Dec 2026 [V] | `/health` reports the database as connected. |
 
-### Are the 16 December upgrades deployed?
+The previous frontend release, `5d60cc3` (21 Oct 2026, deploy `6ad8221b2fc74aafb1111c3d`), is the Netlify rollback target.
 
-- **Backend: yes** (Vercel production = `3f39245`).
-- **Frontend: no.** The live Netlify build is `5d60cc3` (21 Oct) and automatic publishing is paused. `main` has newer dependencies only; publish a new build from `main` when approved.
-- **Version match:** no backend route or schema change was made between the two revisions, so the published frontend and backend are compatible.
+### If the database pauses again
 
-### Why Supabase is paused
-
-Supabase automatically pauses **Free-plan projects with low database activity over 7 days** (Supabase docs, "Project Pausing"). Finora's public demo runs entirely in the browser and the personal workspace never connects to the database (no Supabase session is issued by the PIN frontend), so the database receives almost no traffic and was paused some time between 22 Oct and 16 Dec 2026 [I]. Nothing in the repo or hosting history shows a deliberate pause.
-
-### Resuming it
-
-- **Restore window:** a paused Free project can be resumed from the dashboard for **90 days after the pause**; after that only a backup download remains. The earliest possible deadline is around **27 Jan 2027**; the dashboard banner shows the real date.
-- The public demo does not need the database.
-- The restore checklist is in the owner's private status record. Follow it before resuming; the project pauses again after about 7 idle days on the Free plan.
+Supabase pauses **Free-plan projects with low database activity over 7 days**. Finora's public demo runs in the browser and the personal workspace never connects to the database, so another pause is likely. It does not affect the public demo. A paused project can be resumed for **90 days**; follow the owner's private checklist when doing so.
 
 ## 3. Work completed
 
@@ -51,8 +41,9 @@ Supabase automatically pauses **Free-plan projects with low database activity ov
   - `backend` pins the same FastAPI and Starlette pair, because the test suite does not pass on the newest unpinned releases.
   - Patched `glob` and `minimatch` through npm `overrides` (build-time only; the PWA precache list is unchanged).
   - Added the CI workflow, moved 15 old fix notes and one old patch into `docs/history/`, and added this handoff.
+- 24 Dec 2026: resumed the Supabase project and published the current frontend to Netlify.
 
-## 4. Tests (22 Dec 2026, local)
+## 4. Tests (22 Dec 2026, local; frontend, build and backend rerun 24 Dec)
 
 | Suite | Command | Result |
 |---|---|---|
@@ -67,11 +58,10 @@ Supabase automatically pauses **Free-plan projects with low database activity ov
 
 | Priority | Task | Approval |
 |---|---|---|
-| 1 | Publish a fresh Netlify build from `main`. | Owner (Netlify is locked) |
-| 2 | Supabase: resume using the private checklist, or download a backup, before the 90-day deadline. | Owner |
-| 3 | Decide whether to drop `rag_demo/` in favour of the standalone repo. | Owner |
-| 4 | Two Netlify sites with no repo link (`comforting-moonbeam-15e3ce`, `cute-youtiao-a57110`, June 2026): identify or delete. | Owner |
-| 5 | A second Netlify site, `aquamarine-pixie-5ac3cb`, also builds this repository on every pull request. If it is not needed, unlink or delete it. | Owner |
+| 1 | Routine database maintenance, tracked in the owner's private status record. | Owner |
+| 2 | Decide whether to drop `rag_demo/` in favour of the standalone repo. | Owner |
+| 3 | Two Netlify sites with no repo link (`comforting-moonbeam-15e3ce`, `cute-youtiao-a57110`, June 2026): identify or delete. | Owner |
+| 4 | A second Netlify site, `aquamarine-pixie-5ac3cb`, also builds this repository on every pull request. If it is not needed, unlink or delete it. | Owner |
 
 ## 6. Development
 
