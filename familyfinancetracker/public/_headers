@@ -4,6 +4,8 @@
   Cache-Control: no-cache, must-revalidate
 /sw.js
   Cache-Control: no-store, must-revalidate
+/sw-update.js
+  Cache-Control: no-store, must-revalidate
 /registerSW.js
   Cache-Control: no-store, must-revalidate
 /personal

@@ -32,8 +32,24 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // Pages are not precached: a precached page would show returning visitors
+        // the previous release until their second visit.
+        globPatterns: ['**/*.{js,css,ico,png,svg,woff2}'],
+        globIgnores: ['sw-update.js'],
+        navigateFallback: null,
+        importScripts: ['sw-update.js'],
         runtimeCaching: [
+          {
+            // Every app route is the same page, so one offline copy serves them all.
+            urlPattern: ({ request, url, sameOrigin }) =>
+              sameOrigin && request.mode === 'navigate' && !url.pathname.includes('.') && !url.pathname.startsWith('/api/'),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'finora-shell',
+              networkTimeoutSeconds: 4,
+              plugins: [{ cacheKeyWillBeUsed: async () => '/' }],
+            },
+          },
           {
             // Authenticated financial requests must never use shared API caches.
             urlPattern: /^https:\/\/.*\/api\/.*/i,

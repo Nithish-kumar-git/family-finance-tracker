@@ -1,7 +1,7 @@
 import { ensureOriginalPreserved, planRecovery } from '../utils/recordRecovery.js'
 import { create } from 'zustand'
 import { INITIAL_DATA } from '../data/emptyData.js'
-import { dataKey, workspaceMode, workspaceKey, syntheticData, writeWorkspace } from '../utils/workspace.js'
+import { dataKey, workspaceMode, workspaceKey, syntheticData, refreshExampleDates, writeWorkspace } from '../utils/workspace.js'
 
 // Load persisted state from localStorage, fall back to INITIAL_DATA
 function loadState() {
@@ -9,7 +9,8 @@ function loadState() {
     if (workspaceMode === 'personal') ensureOriginalPreserved(localStorage)
     const raw = localStorage.getItem(dataKey)
     if (raw) {
-      return { ...INITIAL_DATA, ...JSON.parse(raw), currentUser: null }
+      const saved = JSON.parse(raw)
+      return { ...INITIAL_DATA, ...(workspaceMode === 'demo' ? refreshExampleDates(saved) : saved), currentUser: null }
     }
   } catch {
     return { ...INITIAL_DATA, currentUser: null, storageReadError: true }
