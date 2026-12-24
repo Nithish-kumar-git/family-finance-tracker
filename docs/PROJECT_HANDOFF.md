@@ -22,11 +22,11 @@ Personal-finance PWA with a public synthetic-household demo and a separate devic
 
 | Surface | Live revision | Notes |
 |---|---|---|
-| Netlify frontend (production) | Source at [`7d4a0b9`](https://github.com/Nithish-kumar-git/family-finance-tracker/commit/7d4a0b962ebd9735d1e8d81cecc3556c2c7f6bfd), deploy `6b2cdc1b3812e8b04b43443f`, published **24 Dec 2026** [V] | Uploaded build, so Netlify shows no commit. The live JavaScript bundle is identical to a local build of that commit. Auto-publishing is **locked**: publish each release by hand. |
-| Vercel backend (production) | `7d4a0b9` when checked [V] | Builds automatically on every push to `main`, including documentation-only commits. |
+| Netlify frontend (production) | Source at [`172d703`](https://github.com/Nithish-kumar-git/family-finance-tracker/commit/172d703), deploy `6b2ce44c8d938b17c32b36dd`, published **24 Dec 2026** [V] | Uploaded build, so Netlify shows no commit. The live JavaScript bundle is identical to a local build of that commit. Auto-publishing is **locked**: publish each release by hand. |
+| Vercel backend (production) | `25598c6` when checked [V] | Builds automatically on every push to `main`, including documentation-only commits. |
 | Supabase | **`ACTIVE_HEALTHY`**, resumed 24 Dec 2026 [V] | `/health` reports the database as connected. |
 
-The previous frontend release, `5d60cc3` (21 Oct 2026, deploy `6ad8221b2fc74aafb1111c3d`), is the Netlify rollback target.
+The previous frontend release, `7d4a0b9` (24 Dec 2026, deploy `6b2cdc1b3812e8b04b43443f`), is the Netlify rollback target.
 
 ### If the database pauses again
 
@@ -41,7 +41,7 @@ Supabase pauses **Free-plan projects with low database activity over 7 days**. F
   - `backend` pins the same FastAPI and Starlette pair, because the test suite does not pass on the newest unpinned releases.
   - Patched `glob` and `minimatch` through npm `overrides` (build-time only; the PWA precache list is unchanged).
   - Added the CI workflow, moved 15 old fix notes and one old patch into `docs/history/`, and added this handoff.
-- 24 Dec 2026: resumed the Supabase project and published the current frontend to Netlify.
+- 24 Dec 2026: resumed the Supabase project and published the current frontend to Netlify. The assistant now introduces itself as Finora's assistant, uses all the demo data and falls back to a second Gemini model when the first is busy.
 
 ## 4. Tests (22 Dec 2026, local; frontend, build and backend rerun 24 Dec)
 
@@ -49,7 +49,7 @@ Supabase pauses **Free-plan projects with low database activity over 7 days**. F
 |---|---|---|
 | Frontend | `cd familyfinancetracker && npm test` | 189/189 pass |
 | Frontend build | `npm run build` | OK (PWA precache 11 entries) |
-| Backend | `python -m pytest -q backend/tests` | 95 passed |
+| Backend | `python -m pytest -q backend/tests` | 101 passed (24 Dec) |
 | rag_demo | `python rag_demo/run_tests.py` | 77 OK |
 | `npm audit` | frontend | 0 vulnerabilities |
 | `pip-audit` | backend, rag_demo | clean |
