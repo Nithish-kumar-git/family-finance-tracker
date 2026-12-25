@@ -81,4 +81,4 @@ Environment variable **names** (values live in Vercel/Netlify, never in git): `S
 
 ## 8. Links
 
-[PR #1](https://github.com/Nithish-kumar-git/family-finance-tracker/pull/1) · [PR #2](https://github.com/Nithish-kumar-git/family-finance-tracker/pull/2) · [live demo](https://scintillating-donut-a597ff.netlify.app/) · ecosystem overview: the owner's private `MASTER_PROJECT_STATUS.md`
+[PR #1](https://github.com/Nithish-kumar-git/family-finance-tracker/pull/1) · [PR #2](https://github.com/Nithish-kumar-git/family-finance-tracker/pull/2) · [live demo](https://scintillating-donut-a597ff.netlify.app/) · [changelog](../CHANGELOG.md) · ecosystem overview: the owner's private `MASTER_PROJECT_STATUS.md`

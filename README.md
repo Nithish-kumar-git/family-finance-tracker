@@ -1,20 +1,16 @@
+![Finora: household finance with a Gemini assistant](docs/header.jpg)
+
 # Finora
 
-**Your finances, clearly understood.**
+Household finance tracking for expenses, budgets, assets, goals and monthly reports, with a Gemini assistant that answers questions about them. Finora is the product name of the Family Finance Tracker project; the repository and web addresses keep the older name.
 
-<img src="familyfinancetracker/public/icons/finora.svg" width="64" height="64" alt="Finora F monogram" />
+**[Open the live demo](https://scintillating-donut-a597ff.netlify.app/)** (fictional household, no sign-in) · [Case study](https://nithish-portfolio-seven.vercel.app/work/finora/) · [Project handoff](docs/PROJECT_HANDOFF.md) · [Changelog](CHANGELOG.md)
 
-[![Live demo](https://img.shields.io/badge/Live_demo-Open-12263A)](https://scintillating-donut-a597ff.netlify.app/)
-[![React 18](https://img.shields.io/badge/React-18-12263A?logo=react&logoColor=74D4BD)](https://react.dev/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-API-12263A?logo=fastapi&logoColor=74D4BD)](https://fastapi.tiangolo.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-12263A?logo=postgresql&logoColor=74D4BD)](https://www.postgresql.org/)
-[![Gemini](https://img.shields.io/badge/Gemini-AI-12263A?logo=googlegemini&logoColor=74D4BD)](https://ai.google.dev/)
+[![CI](https://github.com/Nithish-kumar-git/family-finance-tracker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Nithish-kumar-git/family-finance-tracker/actions/workflows/ci.yml)
 
-Personal finance tracking and analytics: explore expenses, budgets, assets, goals, monthly reports and a Gemini assistant through an isolated synthetic portfolio demo. Finora is the new coined product name for the existing Family Finance Tracker project; the repository, hosting projects and URLs remain unchanged.
+**Stack:** React 18, Vite, FastAPI, PostgreSQL, Gemini
 
-**[Open the live demo →](https://scintillating-donut-a597ff.netlify.app/)**
-
-> **Status, 24 Dec 2026:** the demo is live on Netlify, and the API on Vercel is connected to its database. The demo itself runs in your browser and does not use that database. Deployments, tests and next steps: **[docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md)**.
+> **Status, 24 Dec 2026:** the demo is live on Netlify, and the API on Vercel is connected to its database. The demo itself runs in your browser and does not use that database.
 
 The public site opens directly into a synthetic household. No account, PIN or email is required. Edit records freely: demo changes stay in your browser and never reach the private household database.
 
@@ -30,9 +26,9 @@ The public site opens directly into a synthetic household. No account, PIN or em
 
 All balances, names, transactions and notes in the public demo are fictional. The finance assistant calls Gemini through FastAPI using a server-owned synthetic example. Browser financial records and edits are never uploaded by demo chat. Do not enter private details into demo questions.
 
-## Finora production screenshots
+## Screenshots
 
-These four genuine captures were recorded from **Finora running in production on 21 October 2026**. They use only the fictional demo household. The Finora wordmark and F monogram are visible throughout.
+Captured from the live demo on 21 October 2026, showing only the fictional household. The [case study](https://nithish-portfolio-seven.vercel.app/work/finora/) has newer ones.
 
 ### Dashboard
 
@@ -52,9 +48,9 @@ Category spending, editable limits and near-limit alerts.
 
 ![Synthetic category budgets and spending](docs/screenshots/demo-budgets.jpg)
 
-### Gemini assistant — verified production response
+### Gemini assistant
 
-A genuine Gemini response explains the example’s ₹46,420 monthly surplus: ₹70,000 income minus ₹23,580 expenses. The assistant uses the server-owned example; browser edits are excluded.
+A real Gemini response explains the example’s ₹46,420 monthly surplus: ₹70,000 income minus ₹23,580 expenses. The assistant uses the server-owned example; browser edits are excluded.
 
 ![Gemini response using only the synthetic example](docs/screenshots/demo-assistant.jpg)
 
@@ -173,7 +169,7 @@ The database is on a free plan that pauses after about a week without activity. 
 
 - [Public demo](https://scintillating-donut-a597ff.netlify.app/)
 - [Source on the default branch](https://github.com/Nithish-kumar-git/family-finance-tracker)
-- [Project handoff and resumption guide](docs/FAMILY_FINANCE_TRACKER_HANDOFF.md)
+- [Project handoff](docs/PROJECT_HANDOFF.md) and the [detailed October 2026 record](docs/FAMILY_FINANCE_TRACKER_HANDOFF.md)
 - [Implementation history](https://github.com/Nithish-kumar-git/family-finance-tracker/tree/codex/finance-reliability-20261016)
 - [Backend health](https://family-finance-tracker-pearl.vercel.app/health) — separate from the public demo’s browser persistence
 
